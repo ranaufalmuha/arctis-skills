@@ -51,6 +51,8 @@ codex plugin add arctis@arctis-skills
 
 To use the skills without a plugin, copy each entire leaf skill directory, including its references and validator assets, into your agent's skill directory.
 
+Exclude any local `node_modules` when copying, then run `npm ci` inside each validator skill directory to install the pinned dependency.
+
 ### Claude Code (project scope)
 
 ```sh
