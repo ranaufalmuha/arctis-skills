@@ -69,3 +69,5 @@ These snippets illustrate import ownership and [documented route object APIs](ht
 - **TanStack Router:** Its code-based route tree can be assembled hierarchically with child routes. Its file-based mode has its own generated file conventions, so evaluate that compatibility before adopting it. Do not claim Arctis filenames are TanStack's required filenames. See [TanStack code-based routing](https://tanstack.com/router/latest/docs/routing/code-based-routing) and [file-based routing](https://tanstack.com/router/latest/docs/routing/file-based-routing).
 
 If a framework requires incompatible filenames or generated route imports, report the conflict explicitly. Do not silently broaden page imports or pretend the framework follows Arctis naming.
+
+Route ownership here is static structure. Runtime behavior — URL state, push/pop, overlays bound to the URL, transitions, caching, and the app shell — is covered in [React navigation](react-navigation.md).

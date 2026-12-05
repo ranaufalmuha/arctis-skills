@@ -9,4 +9,6 @@ Routing is composition. Framework files may register or compose feature entrypoi
 
 Framework-driven layout nesting is not a source import cycle. API handlers, server loads/actions, middleware, and hooks remain thin runtime integration boundaries with authorization/validation appropriate to the request. They do not grant features permission to import routing internals or sibling features.
 
+Routing hierarchy is separate from navigation runtime behavior: URL ownership, push/pop history, URL-bound overlays, transitions, cached data, code splitting, and PWA or webview shells. Read [navigation](navigation.md) for those rules.
+
 See [framework selection](structure.md) for native paths, sources, and validation coverage.
