@@ -3,18 +3,19 @@
 
 **Structure your code. Enforce your rules.**
 
-Arctis is a plugin for Codex and Claude Code that applies consistent frontend, backend, and game architecture across projects. It includes four skills: `frontend`, `backend`, `game`, and `monorepo`.
+Arctis is a plugin for Codex and Claude Code that applies consistent frontend, backend, game, and smart contract architecture across projects. It includes five skills: `frontend`, `backend`, `game`, `contracts`, and `monorepo`.
 
 | Skill | Use it for |
 | --- | --- |
 | `frontend` | Framework-aware React, Next.js, Vue, Nuxt, SvelteKit, and Angular architecture; Vite/Tauri use the hosted framework adapter |
 | `backend` | TypeScript backend implementation, refactoring, and review, especially Hono APIs with explicit module and layer boundaries |
 | `game` | Game implementation, refactoring, and review with Unity, Godot, Unreal Engine, Bevy, or an explicit mapping for another engine |
+| `contracts` | EVM, SVM/Solana, and Stellar contract layout: chain-first build roots, product-owned contract folders, generic shared code, mirrored tests |
 | `monorepo` | Coordination of architecture work across applications and shared packages |
 
 ## Installation
 
-Choose the commands for your agent. Both install the same `frontend`, `backend`, `game`, and `monorepo` skills. To install only one skill, use manual installation below.
+Choose the commands for your agent. Both install the same `frontend`, `backend`, `game`, `contracts`, and `monorepo` skills. To install only one skill, use manual installation below.
 
 ### Claude Code
 
@@ -36,7 +37,7 @@ codex plugin marketplace add ranaufalmuha/arctis-skills
 codex plugin install arctis@arctis-skills
 ```
 
-Inside a Codex session, the equivalent commands are `/plugin marketplace add ranaufalmuha/arctis-skills` and `/plugin install arctis@arctis-skills`. Start a new session, then use `/skills` to check the installation or ask it to use the `frontend`, `backend`, `game`, or `monorepo` skill for the relevant task. Choose the `user` or `project` scope during installation as appropriate.
+Inside a Codex session, the equivalent commands are `/plugin marketplace add ranaufalmuha/arctis-skills` and `/plugin install arctis@arctis-skills`. Start a new session, then use `/skills` to check the installation or ask it to use the `frontend`, `backend`, `game`, `contracts`, or `monorepo` skill for the relevant task. Choose the `user` or `project` scope during installation as appropriate.
 
 ### Codex
 
@@ -57,7 +58,7 @@ Exclude any local `node_modules` when copying, then run `npm ci` inside each val
 
 ```sh
 mkdir -p /path/to/project/.claude/skills
-cp -R skills/architecture/frontend skills/architecture/backend skills/architecture/game skills/architecture/monorepo \
+cp -R skills/architecture/frontend skills/architecture/backend skills/architecture/game skills/architecture/contracts skills/architecture/monorepo \
   /path/to/project/.claude/skills/
 ```
 
@@ -65,7 +66,7 @@ cp -R skills/architecture/frontend skills/architecture/backend skills/architectu
 
 ```sh
 mkdir -p ~/.claude/skills
-cp -R skills/architecture/frontend skills/architecture/backend skills/architecture/game skills/architecture/monorepo \
+cp -R skills/architecture/frontend skills/architecture/backend skills/architecture/game skills/architecture/contracts skills/architecture/monorepo \
   ~/.claude/skills/
 ```
 
@@ -77,7 +78,7 @@ Codex uses `.agents/skills/` instead of `.claude/skills/`:
 
 ```sh
 mkdir -p /path/to/project/.agents/skills
-cp -R skills/architecture/frontend skills/architecture/backend skills/architecture/game skills/architecture/monorepo \
+cp -R skills/architecture/frontend skills/architecture/backend skills/architecture/game skills/architecture/contracts skills/architecture/monorepo \
   /path/to/project/.agents/skills/
 ```
 
@@ -101,6 +102,7 @@ arctis-skills/
 │   ├── frontend/                          # Skill, references, validator, tests
 │   ├── backend/                           # Skill, references, validator, tests
 │   ├── game/                              # Skill and engine-specific references
+│   ├── contracts/                         # Chain-first smart contract layout skill
 │   └── monorepo/SKILL.md
 ├── templates/AGENTS.md
 ├── AGENTS.md
@@ -112,7 +114,8 @@ arctis-skills/
 - **Frontend (SPA profile)**: every `src/` contains exactly `pages/`, `feat/`, and `shared/`. Pages compose, features own behavior, and shared stays feature-agnostic. Dependencies flow `pages → feat → shared` with no cross-feature, reverse, or circular imports.
 - **Backend**: every module owns `api/`, `schemas/`, `services/`, and `repositories/`. Dependencies flow inward to `db/generated`; cross-module imports, reverse-layer imports, direct persistence access from API/services, and circular dependencies fail validation.
 - **Game**: composition connects, features own gameplay and state, and shared provides primitives. Map those roles onto native engine layouts; declared public cross-feature contracts are allowed, internal access and cyclic module dependencies are not.
-- **Monorepo**: coordinate the frontend, backend, and game skills per application without prescribing a monorepo tool or directory layout.
+- **Contracts**: chain-first build roots (`contracts/evm`, `contracts/svm`, `contracts/stellar`), product-owned folders inside each root, `shared/` only for code imported by at least two products, and tests mirroring the owner.
+- **Monorepo**: coordinate the frontend, backend, game, and contracts skills per application without prescribing a monorepo tool or directory layout.
 
 Each skill is independently usable. The monorepo skill coordinates them; it does not replace the domain skills.
 
@@ -135,7 +138,7 @@ mkdir -p /path/to/project/.agents/skills
 cp -R skills/architecture/game /path/to/project/.agents/skills/
 ```
 
-For Claude Code use `.claude/skills/` instead. To install only frontend, copy `skills/architecture/frontend` instead of `game`, including its complete folder. Full plugin installation currently includes all four skills; there is no separate game plugin in this repository yet. Game references are loaded when relevant to a game task, not as frontend rules.
+For Claude Code use `.claude/skills/` instead. To install only frontend, copy `skills/architecture/frontend` instead of `game`, including its complete folder. Full plugin installation currently includes all five skills; there is no separate game plugin in this repository yet. Game references are loaded when relevant to a game task, not as frontend rules.
 
 ## AGENTS.md
 
@@ -143,7 +146,7 @@ In a target repository, adapt [`templates/AGENTS.md`](templates/AGENTS.md) into 
 
 ## Philosophy
 
-The rules make ownership and dependency direction visible so code stays easy to audit and maintain. Each domain skill is independently usable. Frontend and backend have executable validators; game uses explicit ownership rules and native engine checks, with no bundled executable validator.
+The rules make ownership and dependency direction visible so code stays easy to audit and maintain. Each domain skill is independently usable. Frontend and backend have executable validators; game and contracts use explicit ownership rules and native toolchain checks, with no bundled executable validator.
 
 ## Enforcement and extension
 

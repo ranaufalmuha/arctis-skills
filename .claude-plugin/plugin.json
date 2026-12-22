@@ -2,7 +2,7 @@
   "name": "arctis",
   "displayName": "Arctis Architecture",
   "version": "1.0.0",
-  "description": "Architecture skills for frontend, backend, and game projects: explicit ownership, dependency boundaries, native engine layouts, and monorepo coordination.",
+  "description": "Architecture skills for frontend, backend, game, and smart contract projects: explicit ownership, dependency boundaries, native engine layouts, chain-first contract roots, and monorepo coordination.",
   "author": {
     "name": "ranaufalmuha",
     "url": "https://github.com/ranaufalmuha"
@@ -26,7 +26,13 @@
     "vue",
     "nuxt",
     "sveltekit",
-    "angular"
+    "angular",
+    "contracts",
+    "solidity",
+    "foundry",
+    "solana",
+    "svm",
+    "stellar"
   ],
   "skills": [
     "./skills/architecture/"

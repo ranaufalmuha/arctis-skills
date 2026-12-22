@@ -1,7 +1,7 @@
 {
   "name": "arctis",
   "version": "1.0.0",
-  "description": "Architecture skills for frontend, backend, and game projects: explicit ownership, dependency boundaries, native engine layouts, and monorepo coordination.",
+  "description": "Architecture skills for frontend, backend, game, and smart contract projects: explicit ownership, dependency boundaries, native engine layouts, chain-first contract roots, and monorepo coordination.",
   "author": {
     "name": "ranaufalmuha",
     "url": "https://github.com/ranaufalmuha"
@@ -10,8 +10,8 @@
   "skills": "./skills/architecture/",
   "interface": {
     "displayName": "Arctis Architecture",
-    "shortDescription": "Frontend, backend, game, and monorepo architecture skills",
-    "longDescription": "Apply strict frontend and backend boundaries, engine-native game ownership, and per-application coordination in monorepos.",
+    "shortDescription": "Frontend, backend, game, contracts, and monorepo architecture skills",
+    "longDescription": "Apply strict frontend and backend boundaries, engine-native game ownership, chain-first smart contract layout, and per-application coordination in monorepos.",
     "developerName": "ranaufalmuha",
     "category": "Developer Tools",
     "capabilities": [

@@ -1,13 +1,15 @@
 # Architecture guidance for AI agents
 
 
-Use the `frontend` skill for implementation, refactoring, or review of frontend files. Use the `backend` skill for backend files. Use the `game` skill for game projects and engine-based dedicated servers, including in-engine UI. For work spanning applications or shared packages in a monorepo, also use the `monorepo` skill to coordinate the work. If a required skill is unavailable, report that and use the constraints below; do not claim the skill was loaded.
+Use the `frontend` skill for implementation, refactoring, or review of frontend files. Use the `backend` skill for backend files. Use the `game` skill for game projects and engine-based dedicated servers, including in-engine UI. Use the `contracts` skill for on-chain smart contract files on EVM, SVM/Solana, Stellar, or another chain. For work spanning applications or shared packages in a monorepo, also use the `monorepo` skill to coordinate the work. If a required skill is unavailable, report that and use the constraints below; do not claim the skill was loaded.
 
 In a monorepo, apply the frontend rules independently to each frontend application (for example, `apps/app/`, `apps/admin/`, or `apps/web/`) and backend principles independently to each backend application (for example, `apps/api/`). Determine an application's role from its code, not its directory name alone.
 
 In React SPA, Next.js, and backend applications, keep `*.test.*` and `*.spec.*` files out of `src/`; tests belong in that application's `tests/` tree.
 
 For games, use the engine-native folder and test conventions mapped by the game skill. A React shell and its embedded game runtime have distinct owners; do not force the runtime into web layers.
+
+For contracts, apply the chain-first layout independently to each chain root; do not mix toolchains in one root or create product-first `contracts/<product>/<chain>` trees.
 
 ## Non-negotiable frontend constraints
 
@@ -25,6 +27,14 @@ For games, use the engine-native folder and test conventions mapped by the game 
 - Aliases, type-only imports, re-exports, barrels, dynamic imports, and `require` do not bypass boundaries. No circular dependencies.
 - Validate external input at trust boundaries, map errors to the shared HTTP envelope, and never expose secrets or internal errors.
 - Never edit generated Prisma output. Use reviewed migrations, never `db push` on shared databases, and never reset a database containing data without explicit approval.
+
+## Non-negotiable contract constraints
+
+- Group by chain first (`contracts/evm`, `contracts/svm`, `contracts/stellar`); each chain root is one native build root (`foundry.toml`, Cargo workspace, or Soroban crates). Never create `contracts/<product>/<chain>` folders.
+- Inside a chain root, a product folder contains only that product's contracts, interfaces, libraries, and internal modules. Products never import each other.
+- `shared/` contains only code imported by at least two products in the same chain; single-consumer helpers stay in their product. Never leave `utils/`, `common/`, or `helpers/` folders inside a product tree, and never import cross-chain source code.
+- Keep cross-chain constants, domains, ABIs, and generated clients in the repository's shared package, not a `contracts/common/` directory.
+- Tests mirror the owning product (`test/<product>/` on EVM, crate/workspace tests on SVM and Stellar). Deployment scripts and chain configuration live at the chain root, not inside a product. Test-only programs/crates are named and never imported by product source.
 
 ## Non-negotiable game constraints
 
