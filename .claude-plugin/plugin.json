@@ -1,8 +1,8 @@
 {
   "name": "arctis",
   "displayName": "Arctis Architecture",
-  "version": "1.0.0",
-  "description": "Architecture skills for frontend, backend, game, and smart contract projects: explicit ownership, dependency boundaries, native engine layouts, chain-first contract roots, and monorepo coordination.",
+  "version": "1.1.0",
+  "description": "Architecture skills for frontend, backend, game, and smart contract projects: explicit ownership, dependency boundaries, native engine layouts, chain-first contract roots, and monorepo coordination, bundled with pstack rigorous workflows and ECC tooling.",
   "author": {
     "name": "ranaufalmuha",
     "url": "https://github.com/ranaufalmuha"
@@ -36,5 +36,9 @@
   ],
   "skills": [
     "./skills/architecture/"
+  ],
+  "dependencies": [
+    "pstack",
+    "ecc"
   ]
 }

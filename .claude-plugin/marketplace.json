@@ -9,6 +9,23 @@
       "name": "arctis",
       "source": "./",
       "description": "Architecture skills for frontend, backend, game, contracts, and monorepo projects"
+    },
+    {
+      "name": "pstack",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/cursor/plugins.git",
+        "path": "harness/pstack/claude-code"
+      },
+      "description": "Rigorous agent workflows and verification principles from pstack"
+    },
+    {
+      "name": "ecc",
+      "source": {
+        "source": "github",
+        "repo": "affaan-m/ECC"
+      },
+      "description": "ECC engineering skills, agents, and hooks"
     }
   ]
 }

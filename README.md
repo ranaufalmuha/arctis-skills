@@ -15,7 +15,7 @@ Arctis is a plugin for Codex and Claude Code that applies consistent frontend, b
 
 ## Installation
 
-Choose the commands for your agent. Both install the same `frontend`, `backend`, `game`, `contracts`, and `monorepo` skills. To install only one skill, use manual installation below.
+Choose the commands for your agent. Both install the same `frontend`, `backend`, `game`, `contracts`, and `monorepo` skills; Claude Code also installs the `pstack` and `ecc` dependencies. To install only one skill, use manual installation below.
 
 ### Claude Code
 
@@ -28,6 +28,8 @@ claude plugin install arctis@arctis-skills
 
 Inside a Claude Code session, the equivalent commands are `/plugin marketplace add ranaufalmuha/arctis-skills` and `/plugin install arctis@arctis-skills`. Start a new session, then use `/skills` to check the installation or `/arctis:frontend` to invoke a skill. Choose the `user` or `project` scope during installation as appropriate.
 
+Installing `arctis` on Claude Code also installs and enables its declared dependencies: `pstack` (rigorous workflows and verification principles) and `ecc` (engineering skills, agents, and hooks), fetched from their upstream repositories. Run `/pstack:setup-pstack` once if you want to pick pstack's model roles. Disable a dependency only if you accept losing that companion workflow.
+
 ### Codex
 
 Run these commands in your terminal:
@@ -37,7 +39,7 @@ codex plugin marketplace add ranaufalmuha/arctis-skills
 codex plugin install arctis@arctis-skills
 ```
 
-Inside a Codex session, the equivalent commands are `/plugin marketplace add ranaufalmuha/arctis-skills` and `/plugin install arctis@arctis-skills`. Start a new session, then use `/skills` to check the installation or ask it to use the `frontend`, `backend`, `game`, `contracts`, or `monorepo` skill for the relevant task. Choose the `user` or `project` scope during installation as appropriate.
+Inside a Codex session, the equivalent commands are `/plugin marketplace add ranaufalmuha/arctis-skills` and `/plugin install arctis@arctis-skills`. Start a new session, then use `/skills` to check the installation or ask it to use the `frontend`, `backend`, `game`, `contracts`, or `monorepo` skill for the relevant task. Choose the `user` or `project` scope during installation as appropriate. Codex does not auto-install companion plugins; install pstack and ecc from their own marketplaces if you want the same bundled workflow.
 
 ### Codex
 
