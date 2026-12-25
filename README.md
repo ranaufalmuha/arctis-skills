@@ -1,5 +1,10 @@
 # Arctis Architecture
 
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](.claude-plugin/plugin.json)
+[![Skills](https://img.shields.io/badge/skills-5-informational)](skills/architecture)
+[![Executable validators](https://img.shields.io/badge/executable%20validators-2-success)](skills/architecture)
+[![Bundled dependencies](https://img.shields.io/badge/bundled-pstack%20%2B%20ecc-purple)](#bundled-dependencies-claude-code)
+[![License](https://img.shields.io/badge/license-MIT-green)](.claude-plugin/plugin.json)
 
 **Structure your code. Enforce your rules.**
 
@@ -12,6 +17,26 @@ Arctis is a plugin for Codex and Claude Code that applies consistent frontend, b
 | `game` | Game implementation, refactoring, and review with Unity, Godot, Unreal Engine, Bevy, or an explicit mapping for another engine |
 | `contracts` | EVM, SVM/Solana, and Stellar contract layout: chain-first build roots, product-owned contract folders, generic shared code, mirrored tests |
 | `monorepo` | Coordination of architecture work across applications and shared packages |
+
+## At a glance
+
+| Metric | Count |
+| --- | --- |
+| Architecture skills | 5 |
+| Reference documents | 38 |
+| Executable validators | 2 (frontend, backend) |
+| Validator tests | 26 |
+| Bundled Claude Code dependencies | 2 (`pstack`, `ecc`) |
+| Supported harnesses | Claude Code, Codex |
+
+```mermaid
+pie showData
+  title Reference documents by skill
+  "Frontend" : 16
+  "Game" : 13
+  "Backend" : 6
+  "Contracts" : 3
+```
 
 ## Installation
 
@@ -28,18 +53,7 @@ claude plugin install arctis@arctis-skills
 
 Inside a Claude Code session, the equivalent commands are `/plugin marketplace add ranaufalmuha/arctis-skills` and `/plugin install arctis@arctis-skills`. Start a new session, then use `/skills` to check the installation or `/arctis:frontend` to invoke a skill. Choose the `user` or `project` scope during installation as appropriate.
 
-Installing `arctis` on Claude Code also installs and enables its declared dependencies: `pstack` (rigorous workflows and verification principles) and `ecc` (engineering skills, agents, and hooks), fetched from their upstream repositories. Run `/pstack:setup-pstack` once if you want to pick pstack's model roles. Disable a dependency only if you accept losing that companion workflow.
-
-### Codex
-
-Run these commands in your terminal:
-
-```sh
-codex plugin marketplace add ranaufalmuha/arctis-skills
-codex plugin install arctis@arctis-skills
-```
-
-Inside a Codex session, the equivalent commands are `/plugin marketplace add ranaufalmuha/arctis-skills` and `/plugin install arctis@arctis-skills`. Start a new session, then use `/skills` to check the installation or ask it to use the `frontend`, `backend`, `game`, `contracts`, or `monorepo` skill for the relevant task. Choose the `user` or `project` scope during installation as appropriate. Codex does not auto-install companion plugins; install pstack and ecc from their own marketplaces if you want the same bundled workflow.
+Installing `arctis` on Claude Code also installs and enables its declared dependencies: `pstack` and `ecc`. See [Bundled dependencies](#bundled-dependencies-claude-code).
 
 ### Codex
 
@@ -48,6 +62,33 @@ Run these commands in your terminal:
 ```sh
 codex plugin marketplace add ranaufalmuha/arctis-skills
 codex plugin add arctis@arctis-skills
+```
+
+Inside a Codex session, the equivalent commands are `/plugin marketplace add ranaufalmuha/arctis-skills` and `/plugin add arctis@arctis-skills`. Start a new session, then use `/skills` to check the installation or ask it to use the `frontend`, `backend`, `game`, `contracts`, or `monorepo` skill for the relevant task. Choose the `user` or `project` scope during installation as appropriate. Codex does not auto-install companion plugins; install pstack and ecc from their own marketplaces if you want the same bundled workflow.
+
+## Bundled dependencies (Claude Code)
+
+The `arctis` plugin declares two dependencies in [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), resolved through entries in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json). Installing or enabling `arctis` installs and enables both at the same scope.
+
+| Dependency | What it adds | Upstream |
+| --- | --- | --- |
+| `pstack` | Rigorous agent workflows, verification principles, and subagents (`poteto-mode`, `prove-it-works`, and more) | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) |
+| `ecc` | Engineering skills, agents, and hooks | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
+
+Run `/pstack:setup-pstack` once if you want to pick pstack's model roles. Disable a dependency only if you accept losing that companion workflow; `claude plugin prune` removes auto-installed dependencies that are no longer needed.
+
+```mermaid
+flowchart TD
+  Install["claude plugin install arctis@arctis-skills"] --> Arctis["arctis"]
+  Install --> Pstack["pstack"]
+  Install --> ECC["ecc"]
+  Arctis --> FE["frontend + validator"]
+  Arctis --> BE["backend + validator"]
+  Arctis --> Game["game"]
+  Arctis --> Contracts["contracts"]
+  Arctis --> Mono["monorepo"]
+  Pstack -.->|upstream| CursorPlugins["cursor/plugins"]
+  ECC -.->|upstream| EccRepo["affaan-m/ECC"]
 ```
 
 ## Manual installation
@@ -98,7 +139,7 @@ The `frontend` and `backend` skills include optional static architecture validat
 ```text
 arctis-skills/
 ├── .agents/plugins/marketplace.json      # Codex marketplace
-├── .claude-plugin/                        # Claude Code plugin and marketplace
+├── .claude-plugin/                        # Claude Code plugin, marketplace, bundled deps
 ├── .codex-plugin/plugin.json              # Codex plugin
 ├── skills/architecture/
 │   ├── frontend/                          # Skill, references, validator, tests
